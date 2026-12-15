@@ -208,7 +208,7 @@
 }
 
 .has-text-primary {
-    color: var(--boa-green) !important;
+    color: var(--link) !important;
 }
 
 a.has-text-primary:hover,

@@ -2,7 +2,7 @@
 :root {
     /* Couleurs */
     --boa-green: #1ea01e; /* vert BoA, couleur principale */
-    --boa-green-dark: #167516; /* survol des liens en vert */
+    --boa-green-dark: #136f13; /* survol des liens en vert */
     --hero-gradient: linear-gradient(141deg, #217c0f 0%, #1ea01e 71%, #1dbb37 100%);
     --text: #4a4a4a; /* texte courant */
     --text-strong: #363636; /* titres */
@@ -14,7 +14,9 @@
     --background: #fff;
     --background-light: #fafafa; /* pied de page, survol du menu */
     --background-lighter: #f5f5f5;
-    --link: var(--boa-green);
+    /* Vert des textes et des liens : #178017 (contraste 5,08:1 sur blanc, 4,86:1 sur #fafafa, niveau AA),
+       choisi par BoA Research le 15/12/2026 à la place de #1ea01e (3,44:1) ; #1ea01e reste pour les fonds. */
+    --link: #178017;
     --link-hover: var(--text-strong);
     --focus: #3273dc;
 

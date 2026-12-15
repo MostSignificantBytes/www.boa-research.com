@@ -75,6 +75,14 @@ a:hover {
     color: var(--link-hover);
 }
 
+/* Liens dans le texte courant soulignés : le vert se distingue trop peu du texte gris (règle WCAG 1.4.1) */
+main p a,
+main td a,
+main .content li a {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+}
+
 hr {
     background-color: var(--background-lighter);
     border: none;

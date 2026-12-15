@@ -40,7 +40,7 @@ a.navbar-item {
 a.navbar-item:hover,
 a.navbar-item:focus-visible {
     background-color: var(--background-light);
-    color: var(--boa-green);
+    color: var(--link);
 }
 
 .navbar-brand a.navbar-item:hover {
@@ -244,7 +244,7 @@ a.navbar-item:focus-visible {
     .navbar-dropdown a.navbar-item:hover,
     .navbar-dropdown a.navbar-item:focus-visible {
         background-color: var(--background-lighter);
-        color: var(--boa-green);
+        color: var(--link);
     }
 
     .navbar-dropdown .navbar-item.flag-link {
