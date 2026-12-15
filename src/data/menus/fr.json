@@ -1,0 +1,202 @@
+{
+  "start": [
+    {
+      "label": "Logiciel BoA",
+      "link": "/boa/",
+      "children": [
+        {
+          "label": "Présentation",
+          "link": "/boa/"
+        },
+        {
+          "label": "Caractéristiques",
+          "link": "/boa/characteristics/"
+        },
+        {
+          "label": "Compatibilité",
+          "link": "/boa/compatibility/"
+        },
+        {
+          "divider": true
+        },
+        {
+          "label": "Téléchargements",
+          "link": "/boa/downloads/"
+        }
+      ]
+    },
+    {
+      "label": "Tarifs",
+      "link": "/pricing/"
+    },
+    {
+      "label": "Versions",
+      "link": "/versions/",
+      "children": [
+        {
+          "label": "Numérotation",
+          "link": "/versions/"
+        },
+        {
+          "divider": true
+        },
+        {
+          "label": "BoA 4.2",
+          "link": "/versions/boa-4_2/"
+        },
+        {
+          "label": "4.2 → 4.3",
+          "link": "/versions/4_2-4_3/"
+        },
+        {
+          "label": "BoA 4.3",
+          "link": "/versions/boa-4_3/"
+        },
+        {
+          "label": "BoA 4.3 localisé",
+          "link": "/versions/boa-4_3-localized/"
+        },
+        {
+          "label": "BoA 4.4",
+          "link": "/versions/boa-4_4/"
+        }
+      ]
+    },
+    {
+      "label": "Documentation",
+      "link": "/documentation/",
+      "children": [
+        {
+          "label": "Manuels",
+          "link": "/documentation/"
+        },
+        {
+          "label": "Tutoriels",
+          "link": "/documentation/tutorials/"
+        },
+        {
+          "divider": true
+        },
+        {
+          "label": "Images",
+          "link": "/documentation/images/"
+        },
+        {
+          "label": "Hachures",
+          "link": "/documentation/hatching/"
+        }
+      ]
+    }
+  ],
+  "end": [
+    {
+      "label": "Contact",
+      "link": "/contact/"
+    },
+    {
+      "label": "Forum",
+      "link": "http://forum.boa-research.fr/",
+      "external": true
+    },
+    {
+      "label": "Liens",
+      "link": "/links/"
+    }
+  ],
+  "footer": {
+    "columns": [
+      {
+        "title": {
+          "label": "Logiciel BoA",
+          "link": "/boa/"
+        },
+        "items": [
+          {
+            "label": "Caractéristiques",
+            "link": "/boa/characteristics/"
+          },
+          {
+            "label": "Compatibilité",
+            "link": "/boa/compatibility/"
+          },
+          {
+            "label": "Téléchargements",
+            "link": "/boa/downloads/"
+          }
+        ]
+      },
+      {
+        "title": {
+          "label": "Versions",
+          "link": "/versions/"
+        },
+        "items": [
+          {
+            "label": "BoA 4.2",
+            "link": "/versions/boa-4_2/"
+          },
+          {
+            "label": "4.2 → 4.3",
+            "link": "/versions/4_2-4_3/"
+          },
+          {
+            "label": "BoA 4.3",
+            "link": "/versions/boa-4_3/"
+          },
+          {
+            "label": "BoA 4.3 localisé",
+            "link": "/versions/boa-4_3-localized/"
+          },
+          {
+            "label": "BoA 4.4",
+            "link": "/versions/boa-4_4/"
+          }
+        ]
+      },
+      {
+        "title": {
+          "label": "Documentation",
+          "link": "/documentation/"
+        },
+        "items": [
+          {
+            "label": "Tutoriels",
+            "link": "/documentation/tutorials/"
+          },
+          {
+            "label": "Images",
+            "link": "/documentation/images/"
+          },
+          {
+            "label": "Hachures",
+            "link": "/documentation/hatching/"
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "label": "Tarifs",
+        "link": "/pricing/"
+      },
+      {
+        "label": "Contact",
+        "link": "/contact/"
+      },
+      {
+        "label": "Forum",
+        "link": "http://forum.boa-research.fr/",
+        "external": true
+      },
+      {
+        "label": "Liens",
+        "link": "/links/"
+      }
+    ],
+    "legal": {
+      "label": "Mentions légales",
+      "link": "/legal/"
+    },
+    "copyright": "BoA Research SARL © 2018"
+  }
+}

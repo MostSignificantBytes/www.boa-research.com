@@ -1,0 +1,70 @@
+---
+// Génération de toutes les pages : une par fichier de contenu (adresse calculée par src/utils/paths.js) et une par
+// mot-clé et par langue (D7). Deux pages de même adresse arrêtent la construction.
+import Layout from '../layouts/Layout.astro'
+import IndexPage from '../templates/IndexPage.astro'
+import AboutPage from '../templates/AboutPage.astro'
+import BlogPost from '../templates/BlogPost.astro'
+import TagsPage from '../templates/TagsPage.astro'
+import TagPage from '../templates/TagPage.astro'
+import { getPages, getHome, SITE_NAME } from '../utils/site.js'
+import { tagPath, tagsPath } from '../utils/paths.js'
+import { LANGUAGES, prefix, unprefixed } from '../utils/languages.mjs'
+
+export async function getStaticPaths() {
+    const pages = await getPages()
+    const routes = []
+    const seen = new Map()
+    const add = (path, props) => {
+        if (seen.has(path)) {
+            throw new Error(`Deux pages ont la même adresse ${path} : ${seen.get(path)} et ${props.source}`)
+        }
+        seen.set(path, props.source)
+        routes.push({ params: { path: path === '/' ? undefined : path.slice(1, -1) }, props: { ...props, path } })
+    }
+    for (const page of pages) add(page.path, { kind: 'page', page, language: page.language, source: `src/content/${page.id}.md` })
+    const tags = new Map()
+    for (const page of pages) {
+        for (const tag of page.data.tags || []) tags.set(tagPath(page.language, tag), { tag, language: page.language })
+    }
+    for (const [path, { tag, language }] of tags) add(path, { kind: 'tag', tag, language, source: `mot-clé « ${tag} » (${language})` })
+    // Adresse de la page dans chaque langue, si elle existe (sélecteur de langue, hreflang). À défaut : liste des
+    // mots-clés de l'autre langue pour une page de mot-clé, accueil de l'autre langue sinon.
+    for (const route of routes) {
+        const base = unprefixed(route.props.path)
+        const alternates = Object.fromEntries(LANGUAGES.map((lang) => [lang, seen.has(prefix(lang) + base) ? prefix(lang) + base : null]))
+        alternates.fallback = Object.fromEntries(
+            LANGUAGES.map((lang) => [lang, route.props.kind === 'tag' ? tagsPath(lang) : prefix(lang) + '/'])
+        )
+        route.props.alternates = alternates
+    }
+    return routes
+}
+
+const TEMPLATES = {
+    'index-page': IndexPage,
+    'about-page': AboutPage,
+    'legal-page': AboutPage,
+    'blog-post': BlogPost,
+    'tags-page': TagsPage,
+}
+
+const { kind, page, tag, language, path, alternates } = Astro.props
+const home = await getHome(language)
+// Titre : « <titre de la page> - BoA » ; accueil : titre actuel (« Logiciel d'architecture BoA »)
+// Description : sous-titre de l'accueil, ou chapeau de la nouvelle s'il existe
+let title
+let description = home.data.subheading
+if (kind === 'tag') {
+    title = `${tag} - ${SITE_NAME}`
+} else if (page.data.templateKey === 'index-page') {
+    title = page.data.title
+} else {
+    title = `${page.data.title} - ${SITE_NAME}`
+    if (page.data.templateKey === 'blog-post' && page.data.description) description = page.data.description
+}
+const Template = kind === 'page' ? TEMPLATES[page.data.templateKey] : null
+---
+<Layout language={language} path={path} alternates={alternates} title={title} description={description}>
+    {kind === 'tag' ? <TagPage tag={tag} language={language} /> : <Template page={page} />}
+</Layout>

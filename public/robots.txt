@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://www.boa-research.com/sitemap.xml

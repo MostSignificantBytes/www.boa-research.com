@@ -1,0 +1,134 @@
+/* Base : remise à zéro et typographie (équivalent de minireset et des éléments de Bulma 0.7.1). */
+html, body, p, ol, ul, li, dl, dt, dd, blockquote, figure, fieldset, legend, textarea, pre, iframe, hr,
+h1, h2, h3, h4, h5, h6 {
+    margin: 0;
+    padding: 0;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-size: 100%;
+    font-weight: 400;
+}
+
+ul {
+    list-style: none;
+}
+
+html {
+    box-sizing: border-box;
+    background-color: var(--background);
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    min-width: 300px;
+    overflow-x: hidden;
+    overflow-y: scroll;
+    text-rendering: optimizeLegibility;
+    text-size-adjust: 100%;
+}
+
+*, *::before, *::after {
+    box-sizing: inherit;
+}
+
+img {
+    height: auto;
+    max-width: 100%;
+}
+
+table {
+    border-collapse: collapse;
+    border-spacing: 0;
+}
+
+td, th {
+    padding: 0;
+    text-align: left;
+    vertical-align: top;
+}
+
+th {
+    color: var(--text-strong);
+}
+
+body, button {
+    font-family: var(--font-family);
+}
+
+body {
+    color: var(--text);
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+p {
+    color: var(--text);
+}
+
+a {
+    color: var(--link);
+    cursor: pointer;
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--link-hover);
+}
+
+/* Liens dans le texte courant soulignés : le vert se distingue trop peu du texte gris (règle WCAG 1.4.1) */
+main p a,
+main td a,
+main .content li a {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+}
+
+hr {
+    background-color: var(--background-lighter);
+    border: none;
+    display: block;
+    height: 2px;
+    margin: 1.5rem 0;
+}
+
+small {
+    font-size: 0.875em;
+}
+
+strong {
+    color: var(--text-strong);
+    font-weight: 700;
+}
+
+/* Accessibilité : focus visible au clavier, lien d'évitement, animations réduites sur demande */
+:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+}
+
+main:focus {
+    outline: none;
+}
+
+.skip-link {
+    background: var(--background);
+    color: var(--text-strong);
+    left: 0.5rem;
+    padding: 0.5rem 1rem;
+    position: absolute;
+    top: -3rem;
+    z-index: 40;
+}
+
+.skip-link:focus {
+    top: 0.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}

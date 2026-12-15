@@ -1,0 +1,74 @@
+---
+// Barre de navigation fixe : logo (accueil), menus déroulants, liens de droite, sélecteur de langue,
+// menu mobile (bouton). Les sous-menus s'ouvrent au survol et au clavier (focus), sans script.
+import menus from '../data/menus.js'
+import labels from '../utils/labels.js'
+import { prefix } from '../utils/languages.mjs'
+import LanguageSwitcher from './LanguageSwitcher.astro'
+import logo from '../assets/img/logoBoAtitre.svg'
+
+const { language, path, alternates } = Astro.props
+const menu = menus[language]
+const text = labels[language]
+const home = prefix(language) + '/'
+const current = (href) => (href === path ? 'page' : undefined)
+const navLabel = language === 'fr' ? 'Navigation principale' : 'Main navigation'
+---
+<header>
+    <nav class="navbar is-fixed-top" aria-label={navLabel}>
+        <div class="container">
+            <div class="navbar-brand">
+                <a class="navbar-item" href={home} aria-current={current(home)}>
+                    <img src={logo.src} width="100" height={Math.round((100 * logo.height) / logo.width)} alt="BoA" />
+                </a>
+                <button type="button" class="navbar-burger" id="navbar-burger" aria-label={text.menu} aria-controls="navMenu" aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <div id="navMenu" class="navbar-menu">
+                <div class="navbar-start">
+                    {menu.start.map((item) =>
+                        item.children ? (
+                            <div class="navbar-item has-dropdown is-hoverable">
+                                <a class="navbar-item" href={item.href} aria-current={current(item.href)}>{item.label}</a>
+                                <div class="navbar-dropdown">
+                                    {item.children.map((child) =>
+                                        child.divider ? (
+                                            <hr class="navbar-divider" />
+                                        ) : (
+                                            <a class="navbar-item" href={child.href} aria-current={current(child.href)}>{child.label}</a>
+                                        )
+                                    )}
+                                </div>
+                            </div>
+                        ) : (
+                            <a class="navbar-item" href={item.href} aria-current={current(item.href)}>{item.label}</a>
+                        )
+                    )}
+                </div>
+                <div class="navbar-end">
+                    {menu.end.map((item) =>
+                        item.external ? (
+                            <a class="navbar-item" href={item.href} target="_blank" rel="noopener noreferrer">{item.label}</a>
+                        ) : (
+                            <a class="navbar-item" href={item.href} aria-current={current(item.href)}>{item.label}</a>
+                        )
+                    )}
+                    <LanguageSwitcher language={language} path={path} alternates={alternates} />
+                </div>
+            </div>
+        </div>
+    </nav>
+</header>
+<script>
+    // Menu mobile : le bouton ouvre et ferme le menu (clic, Entrée ou Espace).
+    const burger = document.getElementById('navbar-burger')
+    const menu = document.getElementById('navMenu')
+    burger?.addEventListener('click', () => {
+        const open = menu.classList.toggle('is-active')
+        burger.classList.toggle('is-active', open)
+        burger.setAttribute('aria-expanded', String(open))
+    })
+</script>

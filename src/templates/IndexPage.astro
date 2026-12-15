@@ -1,0 +1,41 @@
+---
+// Gabarit « index-page » : accueil (bandeau vert, liste des nouvelles avec date et extrait).
+import { render } from 'astro:content'
+import { getPosts, formatDate } from '../utils/site.js'
+const { page } = Astro.props
+const data = page.data
+const posts = await Promise.all(
+    (await getPosts(page.language)).map(async (post) => ({ post, excerpt: (await render(post)).remarkPluginFrontmatter.excerpt }))
+)
+---
+<section class="hero is-primary is-bold">
+    <div class="hero-body">
+        <div class="container">
+            <h1 class="title">{data.heading}</h1>
+            <p class="subtitle">{data.subheading}</p>
+            <p class="has-text-light">{data.announcement} <a class="has-text-weight-bold" href={data.announcementLink}>{data.announcementLinkLabel}</a></p>
+        </div>
+    </div>
+</section>
+<section class="section">
+    <div class="container">
+        <div class="content">
+            <h2 class="news-heading">{data.newsHeading}</h2>
+        </div>
+        {posts.map(({ post, excerpt }) => (
+            <article class="content news-card">
+                <p>
+                    <a class="has-text-primary" href={post.path}>{post.data.title}</a>
+                    <span> &bull; </span>
+                    <small><time datetime={post.data.date?.toISOString().slice(0, 10)}>{formatDate(post.data.date, page.language)}</time></small>
+                </p>
+                <p>
+                    {excerpt}
+                    <br />
+                    <br />
+                    <a class="button is-small" href={post.path}>{data.readMore}</a>
+                </p>
+            </article>
+        ))}
+    </div>
+</section>

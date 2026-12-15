@@ -1,10 +1,14 @@
-# Project dependencies
-# https://www.npmjs.org/doc/misc/npm-faq.html#should-i-check-my-node_modules-folder-into-git
-node_modules
-.cache/
-# Build directory
-public/
-static/admin/*.bundle.*
+# Dépendances
+node_modules/
+# Fichiers produits par Astro
+dist/
+.astro/
+# Résultats des vérifications (Playwright, comparaison visuelle)
+test-results/
+playwright-report/
+rapport-visuel/
+# Poste de travail
+.env
+.env.*
 .DS_Store
-yarn-error.log
 npm-debug.log

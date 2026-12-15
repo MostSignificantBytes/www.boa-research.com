@@ -1,0 +1,221 @@
+/* Mise en page : conteneur, sections, colonnes, bandeau, utilitaires (valeurs de Bulma 0.7.1). */
+.container {
+    margin: 0 auto;
+    position: relative;
+}
+
+@media screen and (min-width: 1088px) {
+    .container {
+        max-width: 960px;
+        width: 960px;
+    }
+}
+
+@media screen and (min-width: 1280px) {
+    .container {
+        max-width: 1152px;
+        width: 1152px;
+    }
+}
+
+@media screen and (min-width: 1472px) {
+    .container {
+        max-width: 1344px;
+        width: 1344px;
+    }
+}
+
+/* Espace sous la barre de navigation fixe */
+.navbar-margin {
+    display: block;
+    margin-top: var(--navbar-height);
+}
+
+.section,
+.hero-body {
+    padding: 3rem 1.5rem;
+}
+
+/* Colonnes */
+.columns {
+    margin-left: calc(-1 * var(--gap));
+    margin-right: calc(-1 * var(--gap));
+    margin-top: calc(-1 * var(--gap));
+}
+
+.columns:last-child {
+    margin-bottom: calc(-1 * var(--gap));
+}
+
+.columns:not(:last-child) {
+    margin-bottom: var(--gap);
+}
+
+.columns.is-mobile {
+    display: flex;
+}
+
+.column {
+    display: block;
+    flex: 1 1 0;
+    padding: var(--gap);
+}
+
+@media print, screen and (min-width: 769px) {
+    .columns {
+        display: flex;
+    }
+
+    .column.is-half {
+        flex: none;
+        width: 50%;
+    }
+
+    .column.is-10 {
+        flex: none;
+        width: 83.3333%;
+    }
+
+    .column.is-offset-one-quarter {
+        margin-left: 25%;
+    }
+
+    .column.is-offset-1 {
+        margin-left: 8.3333%;
+    }
+}
+
+/* Bandeau vert de l'accueil */
+.hero {
+    align-items: stretch;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.hero.is-primary {
+    background-color: var(--boa-green);
+    color: #fff;
+}
+
+.hero.is-primary.is-bold {
+    background-image: var(--hero-gradient);
+}
+
+.hero-body {
+    flex-grow: 1;
+    flex-shrink: 0;
+}
+
+.hero.is-primary a:not(.button) {
+    color: inherit;
+}
+
+.hero.is-primary .title {
+    color: #fff;
+}
+
+.hero.is-primary .subtitle {
+    color: rgb(255 255 255 / 90%);
+}
+
+/* Titres */
+.title,
+.subtitle {
+    word-break: break-word;
+}
+
+.title {
+    color: var(--text-strong);
+    font-size: var(--size-3);
+    font-weight: 600;
+    line-height: 1.125;
+}
+
+.subtitle {
+    color: var(--text);
+    font-size: var(--size-5);
+    font-weight: 400;
+    line-height: 1.25;
+}
+
+.title:not(:last-child),
+.subtitle:not(:last-child) {
+    margin-bottom: 1.5rem;
+}
+
+.title + .subtitle {
+    margin-top: -1.25rem;
+}
+
+/* Bouton « Lire la suite » */
+.button {
+    align-items: center;
+    appearance: none;
+    background-color: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: none;
+    color: var(--text-strong);
+    cursor: pointer;
+    display: inline-flex;
+    font-size: 1rem;
+    height: 2.25em;
+    justify-content: center;
+    line-height: 1.5;
+    padding: calc(0.375em - 1px) 0.75em;
+    position: relative;
+    text-align: center;
+    user-select: none;
+    vertical-align: top;
+    white-space: nowrap;
+}
+
+.button:hover {
+    border-color: var(--grey-light);
+    color: var(--text-strong);
+}
+
+.button:active {
+    border-color: var(--text);
+    color: var(--text-strong);
+}
+
+.button.is-small {
+    border-radius: var(--radius-small);
+    font-size: 0.75rem;
+}
+
+/* Utilitaires */
+.is-size-2 {
+    font-size: var(--size-2) !important;
+}
+
+.is-size-3 {
+    font-size: var(--size-3) !important;
+}
+
+.is-size-4 {
+    font-size: var(--size-4) !important;
+}
+
+.has-text-centered {
+    text-align: center !important;
+}
+
+.has-text-light {
+    color: var(--text-light) !important;
+}
+
+.has-text-primary {
+    color: var(--link) !important;
+}
+
+a.has-text-primary:hover,
+a.has-text-primary:focus {
+    color: var(--boa-green-dark) !important;
+}
+
+.has-text-weight-bold {
+    font-weight: 700 !important;
+}

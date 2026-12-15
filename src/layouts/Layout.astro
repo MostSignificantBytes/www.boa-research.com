@@ -1,0 +1,64 @@
+---
+// Mise en page commune : en-tête HTML (titre, description, référencement), lien d'évitement, barre de navigation,
+// contenu principal, pied de page. Styles : variables (tokens.css), base (base.css), mise en page (layout.css),
+// puis styles de chaque composant.
+import Navbar from '../components/Navbar.astro'
+import Footer from '../components/Footer.astro'
+import labels from '../utils/labels.js'
+import { SITE_URL } from '../utils/site.js'
+import '../styles/tokens.css'
+import '../styles/base.css'
+import '../styles/layout.css'
+import '../styles/navbar.css'
+import '../styles/content.css'
+import '../styles/footer.css'
+
+// alternates : adresse de la page dans chaque langue (null si elle n'existe pas)
+// indexable : false pour les pages hors navigation (404)
+const { language = 'fr', path = '/', title, description, alternates, indexable = true } = Astro.props
+const text = labels[language]
+
+// Hors production (recette, aperçus de pull request) : pages exclues des moteurs de recherche.
+// Netlify indique le contexte de la construction dans CONTEXT ; sans CONTEXT (poste, GitHub Actions),
+// le site est construit comme en production.
+const NOINDEX = !indexable || (Boolean(process.env.CONTEXT) && process.env.CONTEXT !== 'production')
+const HREFLANG = { fr: ['fr', 'x-default'], en: ['en'] }
+const OG_LOCALE = { fr: 'fr_FR', en: 'en_US' }
+---
+<!DOCTYPE html>
+<html lang={language}>
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>{title}</title>
+        <meta name="description" content={description} />
+        {NOINDEX && <meta name="robots" content="noindex, nofollow" />}
+        <meta name="google-site-verification" content="p5Hh3F-AlKnNlcwyg-c73FHT3uy3ECSh4fv1JNEpK8U" />
+        <meta name="theme-color" content="#1EA01E" />
+        {indexable && <link rel="canonical" href={SITE_URL + path} />}
+        {indexable && alternates &&
+            Object.entries(HREFLANG).map(([lang, codes]) =>
+                alternates[lang] && codes.map((code) => <link rel="alternate" href={SITE_URL + alternates[lang]} hreflang={code} />)
+            )}
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="BoA" />
+        <meta property="og:locale" content={OG_LOCALE[language]} />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={SITE_URL + path} />
+        <meta property="og:image" content={SITE_URL + '/img/og-image.png'} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta name="twitter:card" content="summary" />
+        <link rel="icon" href="/favicon.ico" sizes="48x48" />
+        <link rel="icon" href="/img/favicon.svg" type="image/svg+xml" />
+        <link rel="apple-touch-icon" href="/img/apple-touch-icon.png" />
+        <link rel="manifest" href="/manifest.webmanifest" />
+    </head>
+    <body>
+        <a class="skip-link" href="#contenu">{text.skip}</a>
+        <Navbar language={language} path={path} alternates={alternates} />
+        <main id="contenu" class="navbar-margin" tabindex="-1"><slot /></main>
+        <Footer language={language} />
+    </body>
+</html>
