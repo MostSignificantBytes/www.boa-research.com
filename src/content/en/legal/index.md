@@ -4,7 +4,7 @@ title: Legal notice
 ---
 ## Website publisher
 
-BOA RESEARCH, limited liability company (société à responsabilité limitée) with a share capital of €10,000.00<br>
+BoA Research SARL, limited liability company (société à responsabilité limitée) with a share capital of €10,000.00<br>
 Registered office: 35 rue de l'École, 57550 Hargarten-aux-Mines, France<br>
 Registered with the Metz Trade and Companies Register (RCS) under number 434 367 082<br>
 SIRET: 434 367 082 00014<br>
@@ -21,7 +21,7 @@ Netlify, Inc., 101 2nd Street, Suite 575, San Francisco, CA 94105, United States
 
 ## Intellectual property
 
-All content on this website (texts, images, logos, documents and software offered for download) is the property of BOA RESEARCH unless otherwise stated. Any reproduction without permission is prohibited.
+All content on this website (texts, images, logos, documents and software offered for download) is the property of BoA Research SARL unless otherwise stated. Any reproduction without permission is prohibited.
 
 ## Personal data
 

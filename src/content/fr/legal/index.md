@@ -4,7 +4,7 @@ title: Mentions légales
 ---
 ## Éditeur du site
 
-BOA RESEARCH, société à responsabilité limitée au capital de 10 000,00 €<br>
+BoA Research SARL, société à responsabilité limitée au capital de 10 000,00 €<br>
 Siège social : 35 rue de l'École, 57550 Hargarten-aux-Mines<br>
 Immatriculée au registre du commerce et des sociétés de Metz sous le numéro 434 367 082<br>
 SIRET : 434 367 082 00014<br>
@@ -21,7 +21,7 @@ Netlify, Inc., 101 2nd Street, Suite 575, San Francisco, CA 94105, États-Unis �
 
 ## Propriété intellectuelle
 
-L'ensemble des contenus du site (textes, images, logos, documents et logiciels proposés au téléchargement) est la propriété de BOA RESEARCH, sauf mention contraire. Toute reproduction sans autorisation est interdite.
+L'ensemble des contenus du site (textes, images, logos, documents et logiciels proposés au téléchargement) est la propriété de BoA Research SARL, sauf mention contraire. Toute reproduction sans autorisation est interdite.
 
 ## Données personnelles
 
