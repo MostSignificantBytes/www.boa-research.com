@@ -1,0 +1,19 @@
+---
+// Gabarit « about-page » : pages de texte (logiciel, versions, documentation, tarifs, contact, liens)
+// et « legal-page » (mentions légales). Titre en h1 (h2 sous Gatsby : un seul h1 par page).
+import { render } from 'astro:content'
+const { page } = Astro.props
+const { Content } = await render(page)
+---
+<section class="section">
+    <div class="container">
+        <div class="columns">
+            <div class="column is-10 is-offset-1">
+                <div class="section">
+                    <h1 class="title is-size-3 has-text-weight-bold">{page.data.title}</h1>
+                    <div class="content image-position-alternate"><Content /></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

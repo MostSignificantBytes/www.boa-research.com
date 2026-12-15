@@ -1,0 +1,25 @@
+---
+// Gabarit « tags-page » : liste des mots-clés d'une langue, avec le nombre de nouvelles.
+import { getPosts } from '../utils/site.js'
+import { tagPath } from '../utils/paths.js'
+const { page } = Astro.props
+const counts = new Map()
+for (const post of await getPosts(page.language)) {
+    for (const tag of post.data.tags || []) counts.set(tag, (counts.get(tag) || 0) + 1)
+}
+const tags = [...counts].sort(([a], [b]) => a.localeCompare(b, 'en'))
+---
+<section class="section">
+    <div class="container content">
+        <div class="columns">
+            <div class="column is-10 is-offset-1 tags-column">
+                <h1 class="title is-size-2">{page.data.title}</h1>
+                <ul class="taglist">
+                    {tags.map(([tag, count]) => (
+                        <li><a href={tagPath(page.language, tag)}>{tag} ({count})</a></li>
+                    ))}
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,30 @@
+---
+// Sélecteur de langue : drapeau de la langue de la page, et dans le sous-menu le drapeau de chaque autre langue,
+// qui mène à la même page dans cette langue. Si elle n'y existe pas (mot-clé traduit, D7), le lien mène à la liste
+// des mots-clés de cette langue, ou à son accueil.
+import { LANGUAGES, prefix, unprefixed } from '../utils/languages.mjs'
+import labels from '../utils/labels.js'
+import fr from '../assets/img/flags/fr.svg'
+import en from '../assets/img/flags/en.svg'
+
+const FLAGS = { fr, en }
+const { language, path, alternates } = Astro.props
+const names = labels[language].languages
+const target = (lang) => {
+    if (alternates) return alternates[lang] || alternates.fallback?.[lang] || prefix(lang) + '/'
+    return prefix(lang) + unprefixed(path)
+}
+const others = LANGUAGES.filter((lang) => lang !== language)
+---
+<div class="navbar-item has-dropdown is-hoverable">
+    <a class="navbar-item flag-link" href={alternates?.[language] || path} aria-current={alternates?.[language] && alternates[language] !== path ? undefined : "page"} lang={language} hreflang={language}>
+        <img src={FLAGS[language].src} width={Math.round((24 * FLAGS[language].width) / FLAGS[language].height)} height="24" alt={names[language]} />
+    </a>
+    <div class="navbar-dropdown">
+        {others.map((lang) => (
+            <a class="navbar-item flag-link" href={target(lang)} lang={lang} hreflang={lang}>
+                <img src={FLAGS[lang].src} width={Math.round((24 * FLAGS[lang].width) / FLAGS[lang].height)} height="24" alt={names[lang]} />
+            </a>
+        ))}
+    </div>
+</div>

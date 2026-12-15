@@ -1,0 +1,41 @@
+---
+// Pied de page actuel (logo, trois colonnes de liens, liens secondaires, mention « BoA Research SARL © 2001 - 2026 »),
+// complété par le lien des mentions légales (D10).
+import menus from '../data/menus.js'
+import { prefix } from '../utils/languages.mjs'
+import logo from '../assets/img/logoBoA.svg'
+
+const { language } = Astro.props
+const footer = menus[language].footer
+const link = (item) => (item.external ? { href: item.href, target: '_blank', rel: 'noopener noreferrer' } : { href: item.href })
+---
+<footer class="footer">
+    <div class="columns has-text-centered">
+        <div class="column is-half is-offset-one-quarter">
+            <p>
+                <a href={prefix(language) + '/'}><img src={logo.src} width="50" height={Math.round((50 * logo.height) / logo.width)} alt="BoA" /></a>
+            </p>
+            <div class="columns is-mobile">
+                {footer.columns.map((column) => (
+                    <div class="column">
+                        <p><a {...link(column.title)}>{column.title.label}</a></p>
+                        <hr />
+                        {column.items.map((item) => (
+                            <p><a {...link(item)}>{item.label}</a></p>
+                        ))}
+                    </div>
+                ))}
+            </div>
+            <p>
+                {footer.links.map((item, i) => (
+                    <>
+                        {i > 0 && <Fragment set:html="&nbsp;<span class=&quot;grey-pipe&quot; aria-hidden=&quot;true&quot;>|</span>&nbsp;" />}
+                        <a {...link(item)}>{item.label}</a>
+                    </>
+                ))}
+                &nbsp;<span class="grey-pipe" aria-hidden="true">|</span>&nbsp;<a href={footer.legal.href}>{footer.legal.label}</a>
+            </p>
+            <p>{footer.copyright}</p>
+        </div>
+    </div>
+</footer>

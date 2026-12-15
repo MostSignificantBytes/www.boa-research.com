@@ -1,0 +1,40 @@
+/* Variables du site BoA : valeurs relevées sur la production (Bulma 0.7.1 et src/components/all.sass, 2019). */
+:root {
+    /* Couleurs */
+    --boa-green: #1ea01e; /* vert BoA, couleur principale */
+    --boa-green-dark: #136f13; /* survol des liens en vert */
+    --hero-gradient: linear-gradient(141deg, #217c0f 0%, #1ea01e 71%, #1dbb37 100%);
+    --text: #4a4a4a; /* texte courant */
+    --text-strong: #363636; /* titres */
+    --text-light: #f5f5f5; /* texte clair sur le vert */
+    --text-black: #0a0a0a;
+    --grey-light: #b5b5b5; /* séparateurs du pied de page */
+    --border: #dbdbdb;
+    --border-light: #eaecee; /* cadre des nouvelles */
+    --background: #fff;
+    --background-light: #fafafa; /* pied de page, survol du menu */
+    --background-lighter: #f5f5f5;
+    /* Vert des textes et des liens : #178017 (contraste 5,08:1 sur blanc, 4,86:1 sur #fafafa, niveau AA),
+       choisi par BoA Research le 15/12/2026 à la place de #1ea01e (3,44:1) ; #1ea01e reste pour les fonds. */
+    --link: #178017;
+    --link-hover: var(--text-strong);
+    --focus: #3273dc;
+
+    /* Polices du système (celles de Bulma) */
+    --font-family: BlinkMacSystemFont, -apple-system, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Fira Sans',
+        'Droid Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+
+    /* Tailles */
+    --size-1: 3rem;
+    --size-2: 2.5rem;
+    --size-3: 2rem;
+    --size-4: 1.5rem;
+    --size-5: 1.25rem;
+    --navbar-height: 3.25rem;
+    --gap: 0.75rem; /* gouttière des colonnes */
+    --radius: 4px;
+    --radius-small: 2px;
+
+    /* Points de rupture (repères ; les @media utilisent les valeurs) : tablette 769px, ordinateur 1088px,
+       grand écran 1280px, très grand écran 1472px */
+}

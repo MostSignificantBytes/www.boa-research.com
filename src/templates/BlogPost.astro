@@ -1,0 +1,33 @@
+---
+// Gabarit « blog-post » : nouvelle annuelle, avec ses mots-clés (pages de la même langue, D7).
+import { render } from 'astro:content'
+import labels from '../utils/labels.js'
+import { tagPath } from '../utils/paths.js'
+const { page } = Astro.props
+const { Content } = await render(page)
+const text = labels[page.language]
+const tags = page.data.tags || []
+---
+<section class="section">
+    <div class="container content">
+        <div class="section">
+            <div class="columns">
+                <div class="column is-10 is-offset-1">
+                    <h1 class="title is-size-2 has-text-weight-bold">{page.data.title}</h1>
+                    <p>{page.data.description}</p>
+                    <Content />
+                    {tags.length > 0 && (
+                        <div class="tags-block">
+                            <h2 class="tags-heading">{text.tags}</h2>
+                            <ul class="taglist">
+                                {tags.map((tag) => (
+                                    <li><a href={tagPath(page.language, tag)}>{tag}</a></li>
+                                ))}
+                            </ul>
+                        </div>
+                    )}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

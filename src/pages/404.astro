@@ -1,0 +1,23 @@
+---
+// Page d'erreur 404 bilingue (servie par Netlify pour toute adresse inconnue). Textes nouveaux (A05).
+import Layout from '../layouts/Layout.astro'
+import labels from '../utils/labels.js'
+const fr = labels.fr
+const en = labels.en
+---
+<Layout language="fr" path="/404/" alternates={{ fr: "/", en: "/en/" }} title={`${fr.notFoundTitle} - BoA`} description={fr.notFoundText} indexable={false}>
+    <section class="section">
+        <div class="container content">
+            <div class="columns">
+                <div class="column is-10 is-offset-1">
+                    <h1 class="title is-size-2">{fr.notFoundTitle}</h1>
+                    <p>{fr.notFoundText} <a href="/">{fr.notFoundLink}</a></p>
+                    <div lang="en">
+                        <h2 class="title is-size-3">{en.notFoundTitle}</h2>
+                        <p>{en.notFoundText} <a href="/en/">{en.notFoundLink}</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</Layout>

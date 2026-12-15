@@ -1,0 +1,24 @@
+---
+// Page d'un mot-clé : nouvelles d'une langue qui le portent.
+import labels from '../utils/labels.js'
+import { getPosts } from '../utils/site.js'
+import { tagsPath } from '../utils/paths.js'
+const { tag, language } = Astro.props
+const text = labels[language]
+const posts = (await getPosts(language)).filter((post) => (post.data.tags || []).includes(tag))
+---
+<section class="section">
+    <div class="container content">
+        <div class="columns">
+            <div class="column is-10 is-offset-1 tags-column">
+                <h1 class="title is-size-4">{text.tagHeader(posts.length, tag)}</h1>
+                <ul class="taglist">
+                    {posts.map((post) => (
+                        <li><a href={post.path}><h2 class="is-size-2">{post.data.title}</h2></a></li>
+                    ))}
+                </ul>
+                <p><a href={tagsPath(language)}>{text.allTags}</a></p>
+            </div>
+        </div>
+    </div>
+</section>
