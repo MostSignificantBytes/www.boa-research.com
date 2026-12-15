@@ -1,6 +1,6 @@
 // Contrôle des redirections sur un site déployé (aperçu Netlify, recette ou production) : node scripts/check-redirects.mjs <adresse>
 // Les anciennes adresses (/fr/…, /fr/products/, /en/products/) mènent en une seule redirection 301 à la nouvelle
-// adresse (D1, D6), qui répond 200. Les pages publiées répondent 200 sans redirection.
+// adresse (D1, D6), avec ou sans « / » final, qui répond 200. Les pages publiées répondent 200 sans redirection.
 // Netlify applique les redirections de netlify.toml : ce contrôle ne peut pas se faire sur dist/ en local.
 import fs from 'node:fs'
 import path from 'node:path'
@@ -29,7 +29,9 @@ for (const [from, to] of cases) {
     const res = await get(from)
     const location = res.headers.get('location')?.replace(base, '')
     if (res.status !== 301) errors.push(`${from} : statut ${res.status} (301 attendu)`)
-    else if (location !== to) errors.push(`${from} : redirigé vers ${location} (${to} attendu)`)
+    // « /fr/boa » mène à « /boa » (règle /fr/* → /:splat), que Netlify sert directement (200, adresse canonique /boa/)
+    else if (location !== to && location + '/' !== to) errors.push(`${from} : redirigé vers ${location} (${to} attendu)`)
+    else if ((await get(location)).status !== 200) errors.push(`${from} : la cible ${location} ne répond pas 200`)
 }
 const notFound = await get('/page-inexistante/')
 if (notFound.status !== 404) errors.push(`/page-inexistante/ : statut ${notFound.status} (404 attendu)`)

@@ -19,6 +19,10 @@ Georges Babeix, manager (gérant)
 
 Netlify, Inc., 101 2nd Street, Suite 575, San Francisco, CA 94105, United States – [https://www.netlify.com](https://www.netlify.com)
 
+## Website design, development and publishing
+
+Most Significant Bytes (MSB), simplified joint-stock company (société par actions simplifiée) with a share capital of €100,000.00, 10 rue de Penthièvre, 75008 Paris, France, Paris Trade and Companies Register (RCS) 834 651 648, [contact@msbytes.com](mailto:contact@msbytes.com), [https://www.msbytes.com](https://www.msbytes.com).
+
 ## Intellectual property
 
 All content on this website (texts, images, logos, documents and software offered for download) is the property of BoA Research SARL unless otherwise stated. Any reproduction without permission is prohibited.

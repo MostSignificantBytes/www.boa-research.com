@@ -19,6 +19,10 @@ Georges Babeix, gérant
 
 Netlify, Inc., 101 2nd Street, Suite 575, San Francisco, CA 94105, États-Unis – [https://www.netlify.com](https://www.netlify.com)
 
+## Conception, développement et édition du site
+
+Most Significant Bytes (MSB), société par actions simplifiée au capital de 100 000,00 €, 10 rue de Penthièvre, 75008 Paris, 834 651 648 RCS Paris, [contact@msbytes.com](mailto:contact@msbytes.com), [https://www.msbytes.com](https://www.msbytes.com).
+
 ## Propriété intellectuelle
 
 L'ensemble des contenus du site (textes, images, logos, documents et logiciels proposés au téléchargement) est la propriété de BoA Research SARL, sauf mention contraire. Toute reproduction sans autorisation est interdite.
