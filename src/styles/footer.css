@@ -20,3 +20,14 @@
 .grey-pipe {
     color: var(--grey-light);
 }
+
+/* Téléphone et tablette : liens du pied de page plus espacés, cibles d'au moins 24 px de haut
+   (critère 2.5.8 des WCAG 2.2, demande de BoA Research du 15/12/2026). */
+@media screen and (max-width: 1087px) {
+    .footer a {
+        display: inline-block;
+        line-height: 1.25;
+        min-height: 24px;
+        padding: 0.25rem 0;
+    }
+}

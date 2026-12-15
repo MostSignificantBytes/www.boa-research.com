@@ -88,4 +88,4 @@ Le texte placé avant `<!-- excerpt -->` sert d'extrait sur la page d'accueil.
 
 ## Licence
 
-MIT (fichier `LICENSE`, hérité du modèle Gatsby de départ).
+MIT – © BoA Research SARL (fichier `LICENSE`).
